@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thuyết minh: Nền tảng An sinh toàn diện-Tài khoản An sinh Quốc gia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'police-blue': '#002855',
+                        'deep-blue': '#0B1120',
+                        'card-bg': '#1e293b',
+                        'gold': '#D4AF37',
+                        'accent-green': '#10b981',
+                        'accent-red': '#ef4444',
+                        'accent-blue': '#3b82f6',
+                        'accent-yellow': '#f59e0b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B1120; }
+        ::-webkit-scrollbar-thumb { background: #002855; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Watermark */
+        .watermark-container {
+            position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+            display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
+            opacity: 0.03; overflow: hidden; gap: 100px; transform: rotate(-30deg);
+        }
+        .watermark-text {
+            font-size: 24px; font-weight: 900; color: #fff; text-transform: uppercase; white-space: nowrap;
+        }
+
+        /* Mockup Devices */
+        .iphone-mockup {
+            border: 12px solid #1f2937; border-radius: 2.5rem; height: 650px; width: 320px;
+            overflow: hidden; position: relative; background: #000; margin: 0 auto;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.8);
+        }
+        
+        iframe { width: 100%; height: 100%; border: none; }
+        .node-card { transition: all 0.3s; border: 1px solid rgba(255,255,255,0.05); }
+        .node-card:hover { transform: translateY(-3px); border-color: #D4AF37; box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+
+        /* 3D Blockchain Animation */
+        .scene {
+            perspective: 1000px;
+            height: 500px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: visible;
+        }
+        .orbit-container {
+            position: relative; transform-style: preserve-3d;
+            animation: rotate3d 30s infinite linear;
+            width: 300px; height: 300px;
+        }
+        @keyframes rotate3d {
+            from { transform: rotateY(0deg) rotateX(15deg); }
+            to { transform: rotateY(360deg) rotateX(15deg); }
+        }
+        .center-core {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 80px; height: 80px;
+            background: radial-gradient(circle, #D4AF37, #002855);
+            border-radius: 50%; box-shadow: 0 0 30px #D4AF37;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10; font-size: 30px; color: white;
+        }
+        .satellite {
+            position: absolute; top: 50%; left: 50%;
+            width: 40px; height: 40px; margin-left: -20px; margin-top: -20px;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            color: #0B1120; font-weight: bold; font-size: 10px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+            cursor: pointer; transition: transform 0.3s;
+        }
+        .satellite:hover { transform: scale(1.2); z-index: 100; }
+        .satellite i, .satellite span { animation: counter-rotate 30s infinite linear; }
+        @keyframes counter-rotate { from { transform: rotateX(-15deg) rotateY(360deg); } to { transform: rotateX(-15deg) rotateY(0deg); } }
+        .connection-line {
+            position: absolute; top: 50%; left: 50%; height: 1px;
+            background: linear-gradient(90deg, rgba(212,175,55,0), rgba(212,175,55,0.4));
+            transform-origin: 0 0; z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-deep-blue text-white font-sans overflow-x-hidden">
+
+    <div class="watermark-container">
+        <div class="watermark-text">DITP & HTC HOLDING - TÀI LIỆU MẬT</div>
+        <div class="watermark-text">DITP & HTC HOLDING - TÀI LIỆU MẬT</div>
+        <div class="watermark-text">DITP & HTC HOLDING - TÀI LIỆU MẬT</div>
+        <div class="watermark-text">DITP & HTC HOLDING - TÀI LIỆU MẬT</div>
+        <div class="watermark-text">DITP & HTC HOLDING - TÀI LIỆU MẬT</div>
+        <div class="watermark-text">DITP & HTC HOLDING - TÀI LIỆU MẬT</div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-yellow-600 flex items-center justify-center text-deep-blue font-bold shadow-lg">
+                        <i class="fas fa-shield-alt text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="text-gold font-bold text-lg leading-none uppercase tracking-wide">Dự án TKAS Quốc gia</div>
+                        <div class="text-[10px] text-gray-400 uppercase tracking-[0.2em]">Nền tảng An sinh Toàn diện</div>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-1 bg-white/5 p-1 rounded-full border border-white/10">
+                    <a href="#overview" class="px-4 py-2 rounded-full text-xs font-bold uppercase hover:bg-gold hover:text-deep-blue transition">Tổng quan</a>
+                    <a href="#groups" class="px-4 py-2 rounded-full text-xs font-bold uppercase hover:bg-gold hover:text-deep-blue transition text-gold">Mô hình 3D</a>
+                    <a href="#simulation" class="px-4 py-2 rounded-full text-xs font-bold uppercase hover:bg-gold hover:text-deep-blue transition">Sản phẩm (Demo)</a>
+                    <a href="#finance" class="px-4 py-2 rounded-full text-xs font-bold uppercase hover:bg-gold hover:text-deep-blue transition">Tài chính</a>
+                    <a href="#proposal" class="px-4 py-2 rounded-full text-xs font-bold uppercase hover:bg-gold hover:text-deep-blue transition">Kiến nghị</a>
+                </div>
+
+                <div class="flex items-center gap-3 border-l border-white/20 pl-4">
+                    <div class="text-right hidden md:block">
+                        <div class="text-white font-bold text-sm">Hiếu Nguyễn - Jacob</div>
+                        <div class="text-[10px] text-gray-400">Tác giả</div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full border-2 border-gold p-0.5">
+                        <img src="https://ui-avatars.com/api/?name=Jacob+Hieu&background=D4AF37&color=000" class="rounded-full w-full h-full" alt="Avatar">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="overview" class="min-h-screen flex items-center justify-center relative pt-20">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-police-blue/30 rounded-full filter blur-[120px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 w-full z-10 grid lg:grid-cols-2 gap-12 items-center reveal active">
+            <div>
+                <div class="inline-block px-3 py-1 rounded bg-gold/20 border border-gold/50 text-gold text-xs font-bold uppercase tracking-widest mb-4">
+                    Thuyết minh Giải pháp (v1.3.1)
+                </div>
+                <h1 class="text-3xl lg:text-4xl font-extrabold mb-6 leading-tight uppercase">
+                    DỰ ÁN PHÁT TRIỂN NỀN TẢNG XÁC THỰC<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-yellow-200 to-gold">TÀI KHOẢN AN SINH QUỐC GIA</span><br>
+                    TRÊN HỆ THỐNG ĐỊNH DANH VNeID
+                </h1>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#simulation" class="px-8 py-4 bg-gold text-deep-blue font-bold rounded-lg shadow-lg flex items-center gap-2 hover:bg-white transition">
+                        <i class="fas fa-play-circle text-xl"></i> TRẢI NGHIỆM SẢN PHẨM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="groups" class="py-24 bg-gradient-to-b from-deep-blue to-police-blue overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <h2 class="text-3xl font-bold uppercase mb-6 text-white">Kiến trúc Dữ liệu <br><span class="text-gold">Lấy Con người làm Trung tâm</span></h2>
+                <p class="text-gray-300 text-justify mb-6">
+                    Mô hình dữ liệu tập trung sử dụng <strong>Mã định danh cá nhân (VNeID)</strong> làm chìa khóa vạn năng, liên kết đa chiều với 15 nhóm đối tượng an sinh.
+                </p>
+                <div class="space-y-4 max-h-[300px] overflow-y-auto pr-2">
+                    <div class="border-l-4 border-accent-green pl-4">
+                        <h4 class="text-accent-green font-bold text-sm">GIAI ĐOẠN 1 (10 NHÓM)</h4>
+                        <p class="text-xs text-gray-400">Hộ nghèo, Người cao tuổi, Khuyết tật, Trẻ em ĐB, Nạn nhân thiên tai, Lương hưu, Thai sản, Tử tuất, Người có công, Thân nhân LS.</p>
+                    </div>
+                    <div class="border-l-4 border-accent-yellow pl-4">
+                        <h4 class="text-accent-yellow font-bold text-sm">GIAI ĐOẠN 2 (3 NHÓM)</h4>
+                        <p class="text-xs text-gray-400">Nạn nhân TNLĐ, Học sinh/SV, Nhà ở XH.</p>
+                    </div>
+                    <div class="border-l-4 border-accent-red pl-4">
+                        <h4 class="text-accent-red font-bold text-sm">GIAI ĐOẠN 3 (2 NHÓM)</h4>
+                        <p class="text-xs text-gray-400">Người thất nghiệp, Lao động Tự do.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal relative flex justify-center items-center h-[500px]">
+                <div class="absolute inset-0 bg-gold/5 blur-[100px] rounded-full"></div>
+                <div class="scene">
+                    <div class="orbit-container" id="orbit-system">
+                        <div class="center-core"><i class="fas fa-id-card"></i></div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<section id="lifecycle" class="py-24 bg-deep relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-900/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gold/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 relative z-10 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold uppercase text-white mb-4">Dữ liệu đi cùng cuộc đời</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Hệ thống tự động kích hoạt các gói an sinh dựa trên các mốc sự kiện quan trọng của công dân mà không cần nộp đơn xin.
+                </p>
+            </div>
+
+            <div class="glass p-8 rounded-3xl border-t border-white/10 shadow-2xl">
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center min-h-[400px]">
+                    
+                    <div class="relative flex justify-center items-center">
+                        <div class="absolute w-64 h-64 border-2 border-dashed border-gray-700 rounded-full animate-[spin_30s_linear_infinite]"></div>
+                        <div class="absolute w-56 h-56 border border-gold/30 rounded-full"></div>
+                        
+                        <div id="citizen-avatar" class="w-48 h-48 rounded-full overflow-hidden border-4 border-gold shadow-[0_0_50px_rgba(212,175,55,0.4)] relative z-10 transition-all duration-500 transform hover:scale-105">
+                            <img src="https://ui-avatars.com/api/?name=Baby&background=random" class="w-full h-full object-cover transition-opacity duration-500" id="avatar-img">
+                        </div>
+
+                        <div class="absolute -bottom-6 bg-black/80 backdrop-blur border border-gold/50 px-4 py-2 rounded-full z-20 flex items-center gap-3 shadow-lg">
+                            <i class="fas fa-fingerprint text-gold"></i>
+                            <div class="text-left">
+                                <div class="text-[8px] text-gray-400 uppercase">Mã định danh</div>
+                                <div class="text-xs font-mono font-bold text-white tracking-widest">00120200XXXX</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div id="stage-badge" class="inline-block px-3 py-1 rounded bg-blue-900/50 border border-blue-500 text-blue-400 text-xs font-bold uppercase tracking-widest mb-2 transition-all">
+                            Giai đoạn 1: 0 - 6 Tuổi
+                        </div>
+                        
+                        <h3 id="stage-title" class="text-4xl font-bold text-white leading-tight transition-all duration-500">
+                            Chào đời & Khai sinh số
+                        </h3>
+                        
+                        <p id="stage-desc" class="text-gray-300 text-lg leading-relaxed transition-all duration-500">
+                            Hệ thống tự động liên thông dữ liệu từ Bệnh viện sang Tư pháp và BHXH. Cấp thẻ BHYT và Giấy khai sinh bản điện tử ngay lập tức.
+                        </p>
+
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                            <div class="text-[10px] text-gray-500 uppercase font-bold mb-3 tracking-wider">Dịch vụ An sinh Tự động kích hoạt:</div>
+                            <div id="service-list" class="space-y-3">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 relative">
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-800 -translate-y-1/2 rounded-full"></div>
+                    <div id="timeline-progress" class="absolute top-1/2 left-0 h-1 bg-gradient-to-r from-gold to-yellow-500 -translate-y-1/2 rounded-full transition-all duration-700" style="width: 0%"></div>
+
+                    <div class="relative flex justify-between">
+                        <button onclick="setLifeStage(0)" class="timeline-step group relative w-12 h-12 flex items-center justify-center bg-deep border-2 border-gold rounded-full z-10 transition-all hover:scale-110 active:scale-95 shadow-[0_0_20px_rgba(212,175,55,0.5)]">
+                            <i class="fas fa-baby text-gold"></i>
+                            <div class="absolute -bottom-8 text-[10px] text-gray-400 font-bold uppercase w-24 text-center group-hover:text-white transition">0 Tuổi</div>
+                        </button>
+
+                        <button onclick="setLifeStage(1)" class="timeline-step group relative w-12 h-12 flex items-center justify-center bg-deep border-2 border-gray-600 rounded-full z-10 transition-all hover:scale-110 hover:border-gold active:scale-95">
+                            <i class="fas fa-school text-gray-500 group-hover:text-gold transition"></i>
+                            <div class="absolute -bottom-8 text-[10px] text-gray-500 font-bold uppercase w-24 text-center group-hover:text-white transition">6 Tuổi</div>
+                        </button>
+
+                        <button onclick="setLifeStage(2)" class="timeline-step group relative w-12 h-12 flex items-center justify-center bg-deep border-2 border-gray-600 rounded-full z-10 transition-all hover:scale-110 hover:border-gold active:scale-95">
+                            <i class="fas fa-user-graduate text-gray-500 group-hover:text-gold transition"></i>
+                            <div class="absolute -bottom-8 text-[10px] text-gray-500 font-bold uppercase w-24 text-center group-hover:text-white transition">18 Tuổi</div>
+                        </button>
+
+                        <button onclick="setLifeStage(3)" class="timeline-step group relative w-12 h-12 flex items-center justify-center bg-deep border-2 border-gray-600 rounded-full z-10 transition-all hover:scale-110 hover:border-gold active:scale-95">
+                            <i class="fas fa-briefcase text-gray-500 group-hover:text-gold transition"></i>
+                            <div class="absolute -bottom-8 text-[10px] text-gray-500 font-bold uppercase w-24 text-center group-hover:text-white transition">25 Tuổi</div>
+                        </button>
+
+                        <button onclick="setLifeStage(4)" class="timeline-step group relative w-12 h-12 flex items-center justify-center bg-deep border-2 border-gray-600 rounded-full z-10 transition-all hover:scale-110 hover:border-gold active:scale-95">
+                            <i class="fas fa-blind text-gray-500 group-hover:text-gold transition"></i>
+                            <div class="absolute -bottom-8 text-[10px] text-gray-500 font-bold uppercase w-24 text-center group-hover:text-white transition">60+ Tuổi</div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const lifeStages = [
+            {
+                age: "0 Tuổi",
+                icon: "fa-baby",
+                title: "Chào đời & Khai sinh số",
+                badge: "Giai đoạn 1: Khởi đầu",
+                desc: "Hệ thống tự động liên thông dữ liệu từ Bệnh viện sang Tư pháp và BHXH ngay khi trẻ chào đời.",
+                avatar: "https://cdn-icons-png.flaticon.com/512/2922/2922510.png",
+                services: [
+                    { name: "Cấp thẻ BHYT Miễn phí", status: "Tự động", color: "green" },
+                    { name: "Đăng ký Khai sinh & Thường trú", status: "Tự động", color: "green" },
+                    { name: "Trợ cấp thai sản cho Mẹ", status: "Đã duyệt", color: "blue" }
+                ]
+            },
+            {
+                age: "6 Tuổi",
+                icon: "fa-school",
+                title: "Đến trường & Giáo dục",
+                badge: "Giai đoạn 2: Phổ cập GD",
+                desc: "Dựa trên dữ liệu cư trú thực tế (VNeID), hệ thống tự động phân tuyến trường học và xác định miễn giảm học phí.",
+                avatar: "https://cdn-icons-png.flaticon.com/512/2922/2922561.png",
+                services: [
+                    { name: "Tuyển sinh đầu cấp (Trái tuyến)", status: "Hỗ trợ", color: "yellow" },
+                    { name: "Xác thực miễn giảm học phí", status: "Đã xác thực", color: "green" },
+                    { name: "Tiêm chủng mở rộng", status: "Nhắc nhở", color: "blue" }
+                ]
+            },
+            {
+                age: "18 Tuổi",
+                icon: "fa-user-graduate",
+                title: "Trưởng thành & Sinh viên",
+                badge: "Giai đoạn 3: Phát triển",
+                desc: "Hồ sơ số theo chân công dân vào Đại học. Hỗ trợ vay vốn sinh viên tín chấp dựa trên cơ sở dữ liệu gia đình.",
+                avatar: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+                services: [
+                    { name: "Vay vốn Sinh viên (Tín chấp)", status: "Đủ điều kiện", color: "green" },
+                    { name: "Đăng ký Nghĩa vụ quân sự", status: "Quản lý", color: "blue" },
+                    { name: "Việc làm thêm (Part-time)", status: "Kết nối", color: "yellow" }
+                ]
+            },
+            {
+                age: "25 Tuổi",
+                icon: "fa-briefcase",
+                title: "Lao động & Lập nghiệp",
+                badge: "Giai đoạn 4: Cống hiến",
+                desc: "Tích hợp Bảo hiểm xã hội và Thuế. Hỗ trợ thất nghiệp hoặc đào tạo nghề khi có biến động công việc.",
+                avatar: "https://cdn-icons-png.flaticon.com/512/4140/4140048.png",
+                services: [
+                    { name: "Trợ cấp Thất nghiệp", status: "Sẵn sàng", color: "green" },
+                    { name: "Mua nhà ở Xã hội", status: "Chấm điểm", color: "yellow" },
+                    { name: "Quyết toán Thuế TNCN", status: "Tự động", color: "blue" }
+                ]
+            },
+            {
+                age: "60+ Tuổi",
+                icon: "fa-blind",
+                title: "Hưu trí & An hưởng",
+                badge: "Giai đoạn 5: An sinh",
+                desc: "Chi trả lương hưu không dùng tiền mặt. Tự động xác thực sinh tồn để chống trục lợi mà không cần cụ già đi lại.",
+                avatar: "https://cdn-icons-png.flaticon.com/512/3063/3063823.png",
+                services: [
+                    { name: "Lương hưu hàng tháng", status: "Chuyển khoản", color: "green" },
+                    { name: "Chăm sóc Y tế tại nhà", status: "Kết nối", color: "blue" },
+                    { name: "Xác thực sinh tồn", status: "Định kỳ", color: "yellow" }
+                ]
+            }
+        ];
+
+        let currentStageIndex = 0;
+
+        function setLifeStage(index) {
+            currentStageIndex = index;
+            const data = lifeStages[index];
+            
+            // 1. Update Buttons Styling
+            const buttons = document.querySelectorAll('.timeline-step');
+            const progress = document.getElementById('timeline-progress');
+            
+            // Set Progress Bar Width
+            progress.style.width = `${index * 25}%`;
+
+            buttons.forEach((btn, i) => {
+                const icon = btn.querySelector('i');
+                const label = btn.querySelector('div');
+                
+                if (i <= index) {
+                    // Active or Passed States
+                    btn.classList.remove('border-gray-600');
+                    btn.classList.add('border-gold', 'shadow-[0_0_15px_rgba(212,175,55,0.4)]');
+                    icon.classList.remove('text-gray-500');
+                    icon.classList.add('text-gold');
+                    label.classList.remove('text-gray-500');
+                    label.classList.add('text-gold');
+                } else {
+                    // Inactive States
+                    btn.classList.add('border-gray-600');
+                    btn.classList.remove('border-gold', 'shadow-[0_0_15px_rgba(212,175,55,0.4)]');
+                    icon.classList.add('text-gray-500');
+                    icon.classList.remove('text-gold');
+                    label.classList.add('text-gray-500');
+                    label.classList.remove('text-gold');
+                }
+                
+                // Highlight Current Node Extra
+                if (i === index) {
+                    btn.classList.add('scale-125', 'bg-white');
+                } else {
+                    btn.classList.remove('scale-125', 'bg-white');
+                }
+            });
+
+            // 2. Update Content with Fade Effect
+            const title = document.getElementById('stage-title');
+            const desc = document.getElementById('stage-desc');
+            const badge = document.getElementById('stage-badge');
+            const list = document.getElementById('service-list');
+            const avatar = document.getElementById('citizen-avatar');
+            const avatarImg = document.getElementById('avatar-img');
+
+            // Fade Out
+            title.style.opacity = 0;
+            desc.style.opacity = 0;
+            list.style.opacity = 0;
+            avatar.style.transform = "scale(0.9)";
+            
+            setTimeout(() => {
+                // Change Data
+                title.innerText = data.title;
+                desc.innerText = data.desc;
+                badge.innerText = data.badge;
+                
+                // Change Avatar (Use flat icons for demo consistency)
+                avatarImg.src = data.avatar;
+
+                // Render List
+                list.innerHTML = data.services.map(s => `
+                    <div class="flex justify-between items-center bg-black/20 p-2 rounded border border-white/5">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-${s.color === 'green' ? 'green-400' : (s.color === 'yellow' ? 'yellow-400' : 'blue-400')}"></i>
+                            <span class="text-sm text-gray-200">${s.name}</span>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-${s.color === 'green' ? 'green-900' : (s.color === 'yellow' ? 'yellow-900' : 'blue-900')} text-${s.color === 'green' ? 'green-400' : (s.color === 'yellow' ? 'yellow-400' : 'blue-400')} border border-${s.color === 'green' ? 'green-500' : (s.color === 'yellow' ? 'yellow-500' : 'blue-500')}/30">
+                            ${s.status}
+                        </span>
+                    </div>
+                `).join('');
+
+                // Fade In
+                title.style.opacity = 1;
+                desc.style.opacity = 1;
+                list.style.opacity = 1;
+                avatar.style.transform = "scale(1)";
+            }, 300);
+        }
+
+        // Initialize First Stage
+        setTimeout(() => setLifeStage(0), 500);
+
+    </script>
+    <section id="simulation" class="py-20 bg-black relative">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-10 reveal">
+                <h2 class="text-3xl font-bold uppercase text-white mb-4">Hệ sinh thái Sản phẩm (Demo)</h2>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="switchDemo('citizen')" id="btn-citizen" class="px-6 py-2 rounded-full border border-gold bg-gold text-deep-blue font-bold uppercase text-xs flex items-center gap-2 transition hover:scale-105 shadow-lg">
+                        <i class="fas fa-user"></i> Sổ An sinh (VNeID)
+                    </button>
+                    <button onclick="switchDemo('admin')" id="btn-admin" class="px-6 py-2 rounded-full border border-gray-600 text-gray-400 font-bold uppercase text-xs flex items-center gap-2 transition hover:border-gold hover:text-gold">
+                        <i class="fas fa-chart-network"></i> App Quản trị Liên Bộ
+                    </button>
+                    <button onclick="switchDemo('gov')" id="btn-gov" class="px-6 py-2 rounded-full border border-gray-600 text-gray-400 font-bold uppercase text-xs flex items-center gap-2 transition hover:border-gold hover:text-gold">
+                        <i class="fas fa-user-check"></i> App Nghiệp vụ
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative w-full flex justify-center min-h-[700px] reveal">
+                <div id="view-citizen" class="demo-view transition-all duration-500 absolute top-0 z-20">
+                    <div class="text-center mb-2 text-gray-500 text-[10px] uppercase tracking-wide">Giao diện Công dân</div>
+                    <div class="iphone-mockup border-gray-800">
+                        <iframe src="https://app-ansinh-user.netlify.app/"></iframe>
+                    </div>
+                </div>
+                <div id="view-admin" class="demo-view transition-all duration-500 absolute top-0 w-full opacity-0 pointer-events-none translate-x-10 hidden z-10">
+                    <div class="text-center mb-2 text-gold text-[10px] uppercase tracking-wide font-bold">Giao diện Admin Bộ</div>
+                    <div class="iphone-mockup border-gold/50 shadow-[0_0_30px_rgba(212,175,55,0.2)]">
+                        <iframe src="https://app-ansinh-admin.netlify.app/"></iframe>
+                    </div>
+                </div>
+                <div id="view-gov" class="demo-view transition-all duration-500 absolute top-0 w-full opacity-0 pointer-events-none translate-x-10 hidden z-20">
+                    <div class="text-center mb-2 text-gray-500 text-[10px] uppercase tracking-wide">Giao diện Cán bộ Xã</div>
+                    <div class="iphone-mockup border-gray-800">
+                        <iframe src="https://app-ansinh-gov.netlify.app/"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap" class="py-20 bg-deep-blue">
+        <div class="max-w-6xl mx-auto px-4 reveal">
+            <h2 class="text-3xl font-bold uppercase text-white mb-16 text-center">Lộ trình Triển khai</h2>
+            <div class="relative">
+                <div class="absolute left-1/2 h-full w-0.5 bg-gray-700 transform -translate-x-1/2"></div>
+                <div class="flex items-center justify-between mb-16 w-full group">
+                    <div class="w-5/12 text-right pr-8">
+                        <h3 class="text-xl font-bold text-accent-green uppercase">Giai đoạn 1</h3>
+                        <div class="text-xs font-bold text-gray-400 mb-2 bg-green-900/20 inline-block px-2 py-1 rounded">18 Tháng đầu</div>
+                        <div class="bg-card-bg p-4 rounded-lg border border-accent-green/30 shadow-lg">
+                            <h4 class="text-accent-green font-bold text-sm mb-2">THIẾT LẬP NỀN TẢNG</h4>
+                            <ul class="text-xs text-gray-400 text-right space-y-1">
+                                <li>Nhóm Cơ bản</li>
+                                <li>Triển khai Core Xác thực & VNeID tích hợp</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 w-6 h-6 bg-accent-green rounded-full border-4 border-deep-blue z-10 transform -translate-x-1/2 shadow-[0_0_15px_#10b981]"></div>
+                    <div class="w-5/12 pl-8"></div>
+                </div>
+                <div class="flex items-center justify-between mb-16 w-full group">
+                    <div class="w-5/12 pr-8"></div>
+                    <div class="absolute left-1/2 w-6 h-6 bg-accent-yellow rounded-full border-4 border-deep-blue z-10 transform -translate-x-1/2 shadow-[0_0_15px_#f59e0b]"></div>
+                    <div class="w-5/12 pl-8">
+                        <h3 class="text-xl font-bold text-accent-yellow uppercase">Giai đoạn 2</h3>
+                        <div class="text-xs font-bold text-gray-400 mb-2 bg-yellow-900/20 inline-block px-2 py-1 rounded">12 Tháng kế tiếp</div>
+                        <div class="bg-card-bg p-4 rounded-lg border border-accent-yellow/30 shadow-lg">
+                            <h4 class="text-accent-yellow font-bold text-sm mb-2">MỞ RỘNG TIỆN ÍCH</h4>
+                            <ul class="text-xs text-gray-400 text-left space-y-1">
+                                <li>Triển khai 3 Nhóm Phòng ngừa</li>
+                                <li>Kết nối dữ liệu Giáo dục, Bảo hiểm</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between w-full group">
+                    <div class="w-5/12 text-right pr-8">
+                        <h3 class="text-xl font-bold text-accent-red uppercase">Giai đoạn 3</h3>
+                        <div class="text-xs font-bold text-gray-400 mb-2 bg-red-900/20 inline-block px-2 py-1 rounded">12 Tháng tiếp theo</div>
+                        <div class="bg-card-bg p-4 rounded-lg border border-accent-red/30 shadow-lg">
+                            <h4 class="text-accent-red font-bold text-sm mb-2">KHAI THÁC THƯƠNG MẠI</h4>
+                            <ul class="text-xs text-gray-400 text-right space-y-1">
+                                <li>Triển khai 2 Nhóm Thúc đẩy</li>
+                                <li>Hệ thống Scoring & API B2B</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 w-6 h-6 bg-accent-red rounded-full border-4 border-deep-blue z-10 transform -translate-x-1/2 shadow-[0_0_15px_#ef4444]"></div>
+                    <div class="w-5/12 pl-8"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proposal" class="py-20 bg-black relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="max-w-5xl mx-auto px-4 relative z-10 reveal">
+            <h2 class="text-3xl font-bold uppercase text-white mb-10 text-center border-b border-white/10 pb-4">Kiến nghị & Đề xuất</h2>
+                    <div class="glass p-6 rounded-xl border-l-4 border-green-500">
+                        <h3 class="text-green-400 font-bold text-lg mb-2 uppercase">3. Giao nhiệm vụ C06</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Giao Cục C06 làm chủ đầu tư, phối hợp với các Bộ ngành liên quan để kết nối, chia sẻ dữ liệu sạch phục vụ dự án ngay trong Quý I/2026.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-center items-center text-center bg-white/5 rounded-xl p-8 border border-white/10">
+                    <div class="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center mb-4 border border-gray-600">
+                        <i class="fas fa-file-signature text-3xl text-gray-400"></i>
+                    </div>
+                    <h4 class="text-white font-bold uppercase mb-2">Kính trình</h4>
+                    <div class="text-xl font-serif text-gold mb-6">BỘ TRƯỞNG BỘ CÔNG AN</div>
+                    <p class="text-xs text-gray-500 italic max-w-xs mx-auto">
+                        "Dự án là bước đột phá chiến lược, hiện thực hóa mục tiêu: Không để ai bị bỏ lại phía sau bằng công nghệ số."
+                    </p>
+                    <div class="mt-8 pt-8 border-t border-white/10 w-full">
+                        <div class="text-xs font-bold text-gray-400 uppercase">Đơn vị đề xuất</div>
+                        <div class="text-sm font-bold text-white mt-1">C06</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-8 text-center border-t border-gray-900 z-50 relative mt-12">
+        <div class="flex items-center justify-center gap-4 mb-2">
+            <span class="text-gold font-bold uppercase tracking-widest text-sm">DITP</span>
+            <span class="text-gray-600">|</span>
+            <span class="text-gold font-bold uppercase tracking-widest text-sm">HTC HOLDING</span>
+        </div>
+        <p class="text-[10px] uppercase text-gray-600">Bản quyền thuộc về Liên danh Nhà đầu tư • Tài liệu Mật</p>
+    </footer>
+
+    <script>
+        new Chart(document.getElementById('capitalChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Vốn Nhà nước (Tài sản)', 'Vốn Nhà đầu tư (Tiền)'],
+                datasets: [{
+                    data: [65, 35],
+                    backgroundColor: ['#002855', '#D4AF37'],
+                    borderColor: '#1e293b',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'right', labels: { color: '#fff', font: { size: 10 }, boxWidth: 10 } } },
+                cutout: '65%'
+            }
+        });
+
+        function switchDemo(type) {
+            const btnInactive = "px-6 py-2 rounded-full border border-gray-600 text-gray-400 font-bold uppercase text-xs flex items-center gap-2 transition hover:border-gold hover:text-gold";
+            const btnActive = "px-6 py-2 rounded-full border border-gold bg-gold text-deep-blue font-bold uppercase text-xs flex items-center gap-2 transition hover:scale-105 shadow-lg";
+            
+            ['citizen', 'admin', 'gov'].forEach(t => {
+                document.getElementById('btn-' + t).className = (t === type) ? btnActive : btnInactive;
+                const view = document.getElementById('view-' + t);
+                if(t === type) {
+                    view.classList.remove('hidden');
+                    setTimeout(() => view.classList.remove('opacity-0', 'pointer-events-none', 'translate-x-10'), 10);
+                } else {
+                    view.classList.add('opacity-0', 'pointer-events-none', 'translate-x-10');
+                    setTimeout(() => view.classList.add('hidden'), 500);
+                }
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 3D SATELLITES GENERATION
+        const groups = [
+            { name: "Hộ nghèo", type: "green" }, { name: "Người cao tuổi", type: "green" }, { name: "Người khuyết tật", type: "green" },
+            { name: "Trẻ em ĐB", type: "green" }, { name: "Nạn nhân TT", type: "green" }, { name: "Lương hưu", type: "green" },
+            { name: "Thai sản", type: "green" }, { name: "Tử tuất", type: "green" }, { name: "Người có công", type: "green" }, { name: "Thân nhân LS", type: "green" },
+            { name: "Tai nạn LĐ", type: "yellow" }, { name: "Học sinh/SV", type: "yellow" }, { name: "Nhà ở XH", type: "yellow" },
+            { name: "Thất nghiệp", type: "red" }, { name: "LĐ Tự do", type: "red" }
+        ];
+
+        const orbitSystem = document.getElementById('orbit-system');
+        const radius = 140; 
+
+        groups.forEach((g, i) => {
+            const angle = (i / groups.length) * 2 * Math.PI;
+            const x = Math.cos(angle) * radius;
+            const z = Math.sin(angle) * radius;
+            
+            let bg = g.type === 'green' ? '#10b981' : (g.type === 'yellow' ? '#eab308' : '#ef4444');
+
+            const el = document.createElement('div');
+            el.className = 'satellite';
+            el.style.backgroundColor = bg;
+            el.style.transform = `translate3d(${x}px, 0, ${z}px)`;
+            el.innerHTML = `
+                <div class="relative group cursor-pointer">
+                    <i class="fas fa-user text-white text-lg"></i>
+                    <span class="absolute top-8 left-1/2 transform -translate-x-1/2 w-24 text-center bg-black/80 text-white text-[9px] p-1 rounded opacity-0 group-hover:opacity-100 transition whitespace-nowrap border border-white/20">${g.name}</span>
+                </div>
+            `;
+            
+            const line = document.createElement('div');
+            line.className = 'connection-line';
+            line.style.width = `${radius}px`;
+            line.style.transform = `rotateY(${-angle * (180/Math.PI)}deg)`;
+
+            orbitSystem.appendChild(line);
+            orbitSystem.appendChild(el);
+        });
+    </script>
+</body>
+</html>
